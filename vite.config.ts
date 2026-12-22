@@ -5,9 +5,10 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command, mode, isPreview }) => ({
-  // GitHub Pages serves this repo at https://nibear01.github.io/Portfolio/.
-  // Builds and `vite preview` use that path; `npm run dev` stays at /.
-  base: command === "build" || isPreview ? "/Portfolio/" : "/",
+  // Vercel serves the site at the domain root (it sets VERCEL=1 during builds).
+  // GitHub Pages serves it at https://nibear01.github.io/Portfolio/, so other
+  // builds and `vite preview` use that path. `npm run dev` stays at /.
+  base: process.env.VERCEL ? "/" : command === "build" || isPreview ? "/Portfolio/" : "/",
   server: {
     host: "::",
     port: 8080,
