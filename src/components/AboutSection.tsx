@@ -1,94 +1,44 @@
-import { Code2, Database, TestTube, Wrench } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const skills = [
-  {
-    category: "Languages & Core",
-    icon: Code2,
-    items: ["JavaScript (ES6+)", "Python", "HTML5", "CSS3", "TypeScript"],
-  },
-  {
-    category: "Frontend",
-    icon: Code2,
-    items: ["React.js", "Tailwind CSS", "Responsive Design", "Framer Motion"],
-  },
-  {
-    category: "Backend & Database",
-    icon: Database,
-    items: ["Node.js", "Express.js", "MongoDB", "RESTful APIs", "JWT Auth"],
-  },
-  {
-    category: "Testing & Tools",
-    icon: TestTube,
-    items: ["Python Selenium", "Git", "GitHub", "Postman", "VS Code"],
-  },
+  { group: "Languages", items: "JavaScript, TypeScript, Python, Java, C, SQL, HTML, CSS" },
+  { group: "Frontend", items: "React, Next.js, Tailwind CSS, shadcn/ui, Material UI, i18next" },
+  { group: "Backend", items: "Node.js, Express, REST APIs, JWT authentication, role-based access" },
+  { group: "Databases", items: "PostgreSQL, MongoDB, MySQL, Drizzle ORM, Prisma, Mongoose" },
+  { group: "Testing", items: "Playwright, Selenium, Pytest, Postman" },
+  { group: "Tooling", items: "Docker, Turborepo, Git, GitHub Actions, Render" },
+  { group: "Practice", items: "Responsive design, MVC, Agile and Scrum, pull request reviews, Figma" },
 ];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 lg:py-32 relative">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-primary text-sm font-medium mb-4">
-            About Me
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Passionate <span className="gradient-text">Developer</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-balance">
-            Full stack developer with hands-on experience in MERN stack and test engineering. 
-            I create responsive, user-friendly interfaces while ensuring software quality through automated testing.
-          </p>
-        </div>
+    <SectionHeading id="about" title="About">
+      <p className="type-statement max-w-[22ch] text-[34px] leading-[1.1] text-ink sm:text-[44px] lg:text-[52px]">
+        I like the parts of a product that have to be right.
+      </p>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skills.map((skill, index) => (
-            <div
-              key={skill.category}
-              className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover:-translate-y-1"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                <skill.icon size={24} />
-              </div>
-              <h3 className="font-semibold text-lg mb-3">{skill.category}</h3>
-              <ul className="space-y-2">
-                {skill.items.map((item) => (
-                  <li
-                    key={item}
-                    className="text-sm text-muted-foreground flex items-center gap-2"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/60" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Stats */}
-        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[
-            { value: "1+", label: "Years Experience" },
-            { value: "5+", label: "Projects Completed" },
-            { value: "2", label: "Certifications" },
-            { value: "100%", label: "Passion" },
-          ].map((stat, index) => (
-            <div
-              key={stat.label}
-              className="text-center p-6 rounded-2xl bg-secondary/50"
-            >
-              <div className="text-3xl sm:text-4xl font-bold gradient-text mb-2">
-                {stat.value}
-              </div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
-            </div>
-          ))}
-        </div>
+      <div className="mt-12 grid gap-8 text-[17px] leading-[1.6] text-ink-2 lg:grid-cols-2 lg:gap-12">
+        <p className="max-w-[60ch]">
+          I'm a final-year Computer Science student at BRAC University. Most of what I've built is
+          commerce or aid software for Bangladesh: Cash on Delivery and guest checkout, bKash and
+          Nagad, Bangla next to English, and staff who each need their own slice of an admin panel.
+        </p>
+        <p className="max-w-[60ch]">
+          I usually start on the foundation, like the monorepo, the schema, authentication and the
+          shared components, so the rest of the team can build in parallel. Then I write the tests
+          that keep it working.
+        </p>
       </div>
-    </section>
+
+      <dl className="mt-16 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+        {skills.map((s) => (
+          <div key={s.group}>
+            <dt className="text-[15px] font-semibold text-ink">{s.group}</dt>
+            <dd className="mt-2 max-w-[44ch] text-[15px] leading-[1.6] text-ink-2">{s.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </SectionHeading>
   );
 };
 

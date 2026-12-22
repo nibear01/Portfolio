@@ -1,203 +1,144 @@
-import { ExternalLink, Github, Sparkles } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import Proof from "./Proof";
 
-const projects = [
+type Project = {
+  title: string;
+  meta: string;
+  line: string;
+  stack: string;
+  image: string;
+  points?: string[];
+  proof?: string[];
+  links: { href: string; label: string }[];
+};
+
+const projects: Project[] = [
   {
-    title: "AllMall",
-    subtitle: "Full-Stack E-commerce Application",
-    description:
-      "A comprehensive e-commerce platform built with MERN stack featuring AI-driven smart product recommendations, intelligent search, and seamless shopping experience.",
-    tech: ["React", "Node.js", "MongoDB", "Express", "Tailwind CSS", "JWT"],
-    features: [
-      "AI-driven product recommendations",
-      "Smart search functionality",
-      "Real-time category filtering",
-      "JWT Authentication",
-      "Responsive product cards with hover effects",
+    title: "Alokdaar",
+    meta: "Team project with Hemel and Rafi, BRAC University, Fall 2026",
+    line: "A bilingual scholarship and donation platform where every taka paid to a student can be traced.",
+    stack: "React, Node.js, Express, PostgreSQL, Leaflet, Google APIs",
+    image: `${import.meta.env.BASE_URL}alokdaar.webp`,
+    points: [
+      "Set up the monorepo, database and authentication the team built on, with refresh tokens, email codes and role-based access",
+      "Built applicant ranking with adjustable weights and a “why this rank?” breakdown, a waitlist that promotes the next student, and interviews booked with Google Meet",
+      "Built a Leaflet map of Bangladesh with a district-to-upazila drill-down, and an analytics dashboard with PDF and CSV export",
+      "Added ShurjoPay next to SSLCommerz, and a donation only counts once the gateway confirms it",
     ],
-    github: "https://github.com/nibear01/CSE470-Project-AllMall",
-    live: "https://allmall-frontend.onrender.com/",
-    image: "/allmall.png",
-    featured: true,
+    proof: ["118 automated tests", "24 migrations", "English and Bangla"],
+    links: [{ href: "https://alokdaar.onrender.com", label: "Live app" }],
   },
   {
-    title: "Bookstore App",
-    subtitle: "Advanced Full-Stack E-commerce Platform",
-    description:
-      "A production-ready, multi-role e-commerce solution designed for bookstores. It features advanced administrative workflows including affiliate marketing, author/publisher portals, print-on-demand integration, and a rigorous CI/CD pipeline with E2E testing.",
-    tech: [
-      "React 19",
-      "Node.js",
-      "MongoDB",
-      "Express",
-      "Tailwind CSS",
-      "Docker",
-      "Jenkins",
-      "Selenium",
+    title: "AllMall",
+    meta: "Solo project, July 2025 to July 2026",
+    line: "A complete e-commerce store with a shopping assistant that answers from each shopper's own data.",
+    stack: "React, Node.js, Express, MongoDB, Google Gemini, Docker",
+    image: `${import.meta.env.BASE_URL}allmall.png`,
+    points: [
+      "Built cart, checkout, order tracking and an admin dashboard as the only developer, with a single-command multi-stage Docker setup",
+      "Shoppers ask about their own cart, orders and stock in plain words, like “where is my order?”, and a Gemini assistant answers from their live data",
+      "Closed common security gaps with rotating refresh tokens, bcrypt, XSS sanitising, security headers and five tiers of rate limits, such as 5 sign-ins per 15 minutes",
+      "Replaced basic search with an indexed, relevance-ranked MongoDB text search, filters and a debounced live search box",
     ],
-    features: [
-      "Multi-role RBAC (Admin, Author, Affiliate, etc.)",
-      "Affiliate marketing & commission tracking",
-      "Print-on-Demand (POD) workflow integration",
-      "Advanced catalog with rich filtering & SEO",
-      "Review system with dynamic rating calculation",
-      "CI/CD pipeline with Jenkins & Selenium testing",
+    proof: ["30+ REST endpoints", "5 data models"],
+    links: [
+      { href: "https://allmall-frontend.onrender.com/", label: "Live store" },
+      { href: "https://github.com/nibear01/CSE470-Project-AllMall", label: "Source" },
     ],
-    github: "https://github.com/nibear01",
-    live: "#", // Private repo, no live demo
-    image: "/bookstore.png",
-    featured: true,
+  },
+  {
+    title: "BoiBilash",
+    meta: "Imranslab internship, team of six, 2025",
+    line: "A bookstore with print on demand, author and publisher portals and an admin panel for 10 staff roles.",
+    stack: "React, Tailwind CSS, Node.js, Express, MongoDB, Selenium",
+    image: `${import.meta.env.BASE_URL}bookstore.png`,
+    points: [
+      "Top contributor on a team of six: led the frontend design, planned features and merged the team's work through Git",
+      "Built the full customer journey as responsive React pages, from sign-up and shop to cart, order summary and dashboard",
+      "Designed the admin panel for orders, printing, delivery and finance, and replaced a single admin flag with multi-role access",
+      "Kept browsing fast across 5,000+ books with server-side pagination and MongoDB indexes, and automated UI tests with Selenium and Pytest",
+    ],
+    proof: ["Top contributor of 6", "10 staff roles", "5,000+ books"],
+    links: [
+      { href: "https://book-store-project-n6il.onrender.com/", label: "Live store" },
+      { href: "https://github.com/nibear01/book-store-project", label: "Source" },
+    ],
   },
   {
     title: "Horizon Homes",
-    subtitle: "Full-Stack Real Estate Platform",
-    description:
-      "A modern real estate marketplace designed to seamlessly connect buyers, sellers, and renters. Currently utilizing the MERN stack with a roadmap for PERN migration, it features secure role-based authentication and a scalable architecture for property management.",
-    tech: [
-      "React 19",
-      "Node.js",
-      "Express.js 5",
-      "MongoDB",
-      "Tailwind CSS 4",
-      "JWT",
-      "Vite",
-    ],
-    features: [
-      "Secure JWT Authentication with Bcrypt hashing",
-      "Role-Based Access Control (Customer & Admin)",
-      "Comprehensive User Profile Management",
-      "Property Listings (Buy/Rent/Sell) workflows",
-      "Planned Cart & Wishlist system for properties",
-      "Responsive UI built with Tailwind CSS 4",
-    ],
-    github: "https://github.com/nibear01/RealState-Website",
-    live: "#", // No live URL provided (Localhost setup)
-    image: "/housing.png",
-    featured: true,
+    meta: "Personal project",
+    line: "A real estate marketplace for buying, renting and selling, with JWT sign-in, customer and admin roles and profile management.",
+    stack: "React 19, Express 5, MongoDB, Tailwind CSS 4, Vite",
+    image: `${import.meta.env.BASE_URL}housing.png`,
+    links: [{ href: "https://github.com/nibear01/RealState-Website", label: "Source" }],
   },
 ];
 
+const Shot = ({ src, alt }: { src: string; alt: string }) => (
+  <img
+    src={src}
+    alt={alt}
+    loading="lazy"
+    className="block aspect-video w-full rounded-[3px] object-cover object-top grayscale-[35%] transition-[filter] duration-300 hover:grayscale-0"
+  />
+);
+
+const TextLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-ink underline decoration-ink/30 decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-sodium"
+  >
+    {children}
+    <ExternalLink size={15} strokeWidth={2} aria-hidden />
+  </a>
+);
+
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-24 lg:py-32 relative">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-primary text-sm font-medium mb-4">
-            Projects
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Featured <span className="gradient-text">Work</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Showcasing my latest projects and technical expertise
-          </p>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="max-w-5xl mx-auto space-y-12">
-          {projects.map((project, index) => (
-            <div
-              key={project.title}
-              className="group relative rounded-3xl overflow-hidden bg-card border border-border hover:border-primary/50 transition-all duration-500"
-            >
-              {project.featured && (
-                <div className="absolute top-6 right-6 z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/20 text-primary text-xs font-medium backdrop-blur-sm">
-                    <Sparkles size={12} />
-                    Featured
-                  </span>
-                </div>
-              )}
-
-              <div className="p-8 md:p-12">
-                <div className="grid lg:grid-cols-2 gap-8 items-center">
-                  {/* Project Info */}
-                  <div>
-                    <span className="text-primary text-sm font-mono mb-2 block">
-                      {project.subtitle}
-                    </span>
-                    <h3 className="text-2xl md:text-3xl font-bold mb-4 group-hover:text-primary transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-6 text-balance">
-                      {project.description}
-                    </p>
-
-                    {/* Features */}
-                    <ul className="space-y-2 mb-6">
-                      {project.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className="flex items-center gap-2 text-sm text-muted-foreground"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Tech Stack */}
-                    <div className="flex flex-wrap gap-2 mb-8">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Links */}
-                    <div className="flex items-center gap-4">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-secondary text-foreground font-medium hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                      >
-                        <Github size={18} />
-                        View Code
-                      </a>
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-all duration-300"
-                      >
-                        <ExternalLink size={18} />
-                        Live Demo
-                      </a>
-                    </div>
+    <section id="projects" className="concrete bg-concrete">
+      <div className="mx-auto max-w-[1320px] space-y-24 px-6 py-20 lg:px-10 lg:py-28">
+        {projects.map((p) => (
+          <article key={p.title} className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
+            <div>
+              <h3 className="type-block text-[64px] text-ink sm:text-[80px]">{p.title}</h3>
+              <p className="mt-4 text-[15px] text-ink-2">{p.meta}</p>
+            </div>
+            <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-10">
+              <Shot src={p.image} alt={`${p.title} screenshot`} />
+              <div>
+                <p className="text-[17px] leading-[1.5] text-ink">{p.line}</p>
+                <p className="mt-2 text-[14px] text-ink-2">{p.stack}</p>
+                {p.points && (
+                  <ul className="mt-6 space-y-4 text-[16px] leading-[1.6] text-ink-2">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="border-l-2 border-ink/15 pl-4">
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {p.proof && <Proof items={p.proof} className="mt-6" />}
+                {p.links.length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-6">
+                    {p.links.map((l) => (
+                      <TextLink key={l.href} href={l.href}>
+                        {l.label}
+                      </TextLink>
+                    ))}
                   </div>
-
-                  {/* Project Image */}
-                  <div className="relative">
-                    <div className="aspect-video rounded-2xl overflow-hidden border border-border bg-secondary/50">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  </div>
-                </div>
+                )}
               </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
 
-        {/* More Projects CTA */}
-        <div className="text-center mt-12">
-          <a
-            href="https://github.com/nibear01"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
-          >
-            View more on GitHub
-            <ExternalLink size={16} />
-          </a>
+        <div className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
+          <span aria-hidden />
+          <p>
+            <TextLink href="https://github.com/nibear01">More on GitHub</TextLink>
+          </p>
         </div>
       </div>
     </section>

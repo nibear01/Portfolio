@@ -1,37 +1,13 @@
-import { Github,  Linkedin } from "lucide-react";
-
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="py-8 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-muted-foreground text-sm">
-            <span>© {currentYear} Naved Abrar Nibir.</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/nibear01"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={18} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/naved-abrar-nibir-852121300"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-          </div>
-        </div>
+    <footer className="bg-night">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-2 border-t border-ink/10 px-6 py-6 text-sm text-ink-2 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <p className="tabular-nums">© {year} Naved Abrar Nibir, Dhaka</p>
+        <a href="#top" className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-ink">
+          Back to top
+        </a>
       </div>
     </footer>
   );

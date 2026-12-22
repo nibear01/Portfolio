@@ -1,180 +1,121 @@
-import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+const EMAIL = "navedabrar80@gmail.com";
+
+const field =
+  "w-full rounded-md border border-ink/20 bg-night/50 px-4 text-[16px] text-ink placeholder:text-ink-3 transition-colors duration-150 focus:border-sodium focus:outline-none";
+
 const ContactSection = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:nibear01@gmail.com?subject=Portfolio Contact from ${
-      formData.name
-    }&body=${encodeURIComponent(formData.message)}%0A%0AFrom: ${
-      formData.email
-    }`;
-    window.location.href = mailtoLink;
-    toast.success("Opening your email client...");
+    const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} <${form.email}>`);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    toast.success("Opening your email app");
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-      </div>
+    <section id="contact" className="relative isolate overflow-hidden bg-night">
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10"
+        style={{ background: "radial-gradient(50% 60% at 20% 0%, hsl(40 12% 92% / 0.08), transparent 70%)" }}
+      />
+      <div className="mx-auto max-w-[1320px] px-6 py-24 lg:px-10 lg:py-32">
+        <p className="type-statement max-w-[28ch] text-[26px] leading-[1.25] text-ink sm:text-[32px]">
+          Hiring for full stack or test engineering? I graduate in January 2027 and I'm open to work.
+        </p>
 
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-primary text-sm font-medium mb-4">
-            Contact
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Let's <span className="gradient-text">Connect</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? Feel free to reach
-            out!
-          </p>
-        </div>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="type-block mt-10 block text-[13.5vw] text-ink transition-colors duration-150 hover:text-sodium sm:text-[9.5vw] lg:text-[min(9.2vw,128px)]"
+        >
+          navedabrar80
+          <wbr />
+          @gmail.com
+        </a>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-2xl font-bold mb-8">Get in Touch</h3>
-
-            <div className="space-y-6 mb-10">
+        <div className="mt-20 grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
+          <ul className="space-y-1 text-[16px]">
+            <li>
               <a
-                href="mailto:navedabrar80@gmail.com"
-                className="flex items-center gap-4 group"
+                href="https://www.linkedin.com/in/naved-abrar-nibir-852121300"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 decoration-2 underline-offset-[6px] hover:decoration-sodium"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                  <Mail size={20} />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <p className="font-medium group-hover:text-primary transition-colors">
-                    navedabrar80@gmail.com
-                  </p>
-                </div>
+                LinkedIn
               </a>
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                  <MapPin size={20} />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Location</p>
-                  <p className="font-medium">Dhaka, Bangladesh</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div>
-              <p className="text-sm text-muted-foreground mb-4">
-                Connect with me
-              </p>
-              <div className="flex gap-4">
-                <a
-                  href="https://github.com/nibear01"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 rounded-xl bg-secondary text-muted-foreground flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                  aria-label="GitHub"
-                >
-                  <Github size={20} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/naved-abrar-nibir-852121300"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 rounded-xl bg-secondary text-muted-foreground flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={20} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="p-8 rounded-md bg-card border border-border">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-md bg-secondary border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all duration-300"
-                  placeholder="Name"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-md bg-secondary border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all duration-300"
-                  placeholder="name@example.com"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-md bg-secondary border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all duration-300 resize-none"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
+            </li>
+            <li>
+              <a
+                href="https://github.com/nibear01"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 decoration-2 underline-offset-[6px] hover:decoration-sodium"
               >
-                Send Message
-                <Send size={18} />
-              </button>
-            </form>
-          </div>
+                GitHub
+              </a>
+            </li>
+            <li className="pt-3 text-ink-2">Dhaka, Bangladesh</li>
+          </ul>
+
+          <form onSubmit={handleSubmit} className="max-w-[720px]">
+            <p className="text-[15px] text-ink-2">Or leave a message here. It opens your email app with it filled in.</p>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="mb-2 block text-[14px] font-semibold text-ink">
+                  Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className={`${field} h-12`}
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="mb-2 block text-[14px] font-semibold text-ink">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className={`${field} h-12`}
+                />
+              </div>
+            </div>
+            <div className="mt-6">
+              <label htmlFor="message" className="mb-2 block text-[14px] font-semibold text-ink">
+                Message
+              </label>
+              <textarea
+                id="message"
+                required
+                rows={5}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className={`${field} resize-none py-3`}
+                placeholder="The role, the team, or what you're building"
+              />
+            </div>
+            <button
+              type="submit"
+              className="mt-6 inline-flex h-12 items-center rounded-md bg-ink px-6 text-[15px] font-semibold text-slab transition-colors duration-150 hover:bg-white"
+            >
+              Write the email
+            </button>
+          </form>
         </div>
       </div>
     </section>

@@ -1,107 +1,118 @@
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import Proof from "./Proof";
 
-const experiences = [
+type Role = {
+  year: string;
+  company: string;
+  title: string;
+  when: string;
+  project: string;
+  stack: string;
+  points: string[];
+  proof?: string[];
+  more?: { href: string; label: string };
+  testTime?: boolean;
+};
+
+const roles: Role[] = [
   {
-    title: "Software Engineer Intern",
-    company: "imranslab",
-    location: "Dhaka, Bangladesh",
-    period: "Sep 2025 – Dec 2025",
-    description: [
-      "Assisted in developing web applications using MERN stack, following software engineering principles",
-      "Gained hands-on experience in test engineering and automated testing with Python Selenium",
-      "Collaborated on version control workflows using Git and GitHub for efficient code management",
-      "Applied software engineering best practices including code reviews, debugging, and optimization",
-      "Supported the team in designing and implementing user-friendly frontend interfaces",
+    year: "2026",
+    company: "Lilac River Technologies",
+    title: "Software Engineer, part-time",
+    when: "July to August 2026, remote",
+    project: "Zetaka, an e-commerce platform for baby products",
+    stack: "Next.js, TypeScript, PostgreSQL, Drizzle ORM, Playwright",
+    points: [
+      "Started Zetaka and co-built it as one of its engineers: a 23-page storefront, a customer account area and an admin panel on a 45-endpoint REST API.",
+      "Set up a Turborepo monorepo with shared packages for the Drizzle layer, a typed API client and shared types, so frontend and backend mismatches fail at compile time, not in production.",
+      "Designed the catalogue and order model as a 12-table PostgreSQL schema with migrations, seed scripts and the product and order APIs, so the team had realistic data from day one.",
+      "Built guest checkout, a persistent cart and order tracking for Cash on Delivery shoppers, plus admin sign-in, user management and order processing for staff.",
+      "Built an isolated Playwright suite with page objects, smoke tests and a fast rerun mode that never touches developers' local data.",
     ],
-    current: false,
+    proof: ["23 pages", "45 endpoints", "12-table schema"],
+    testTime: true,
+  },
+  {
+    year: "2025",
+    company: "Imranslab",
+    title: "Software Engineer Intern",
+    when: "September to December 2025, remote",
+    project: "BoiBilash, a bookstore and print-on-demand platform",
+    stack: "React, Tailwind CSS, Node.js, Express, MongoDB, Selenium",
+    points: [
+      "Top contributor on a team of six, leading the frontend and the admin panel.",
+      "Also delivered email verification, phone-number sign-in and a wishlist end to end.",
+    ],
+    more: { href: "#projects", label: "See BoiBilash under Projects" },
   },
 ];
 
+/** Zetaka's end-to-end test run before and after the isolated Playwright suite. */
+const TestTime = () => {
+  const rows = [
+    { label: "Before", value: "1 min 36 s", seconds: 96, bar: "bg-ink/25" },
+    { label: "After", value: "25 s", seconds: 25, bar: "bg-sodium" },
+  ];
+  return (
+    <figure className="mt-10 max-w-[560px] bg-night/60 p-6">
+      <figcaption className="text-[15px] text-ink">
+        End-to-end test run, about four times faster
+      </figcaption>
+      <div className="mt-5 space-y-3">
+        {rows.map((r) => (
+          <div key={r.label} className="grid grid-cols-[56px_1fr_80px] items-center gap-4 text-sm">
+            <span className="text-ink-2">{r.label}</span>
+            <div className="h-3 bg-ink/10">
+              <div className={`h-3 ${r.bar}`} style={{ width: `${(r.seconds / 96) * 100}%` }} />
+            </div>
+            <span className="text-right text-ink tabular-nums">{r.value}</span>
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+};
+
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-24 lg:py-32 bg-secondary/20 relative">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-primary text-sm font-medium mb-4">
-            Experience
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Work <span className="gradient-text">History</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Building real-world experience through internships and hands-on projects
-          </p>
-        </div>
+    <SectionHeading id="experience" title="Work" tone="slab">
+      <ol className="space-y-24">
+        {roles.map((r) => (
+          <li key={r.company} className="grid gap-6 lg:grid-cols-[160px_minmax(0,1fr)] lg:gap-10">
+            <p className="type-block text-[72px] text-ink/25 lg:text-[88px]" aria-hidden>
+              {r.year}
+            </p>
+            <div>
+              <h3 className="type-tall text-[32px] text-ink sm:text-[40px]">{r.company}</h3>
+              <p className="mt-3 text-[17px] text-ink">{r.title}</p>
+              <p className="text-[15px] text-ink-2">{r.when}</p>
 
-        {/* Timeline */}
-        <div className="max-w-4xl mx-auto">
-          {experiences.map((exp, index) => (
-            <div key={index} className="relative pl-8 md:pl-0">
-              {/* Timeline line */}
-              <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-border" />
+              <p className="mt-8 text-[17px] font-medium text-ink">{r.project}</p>
+              <p className="mt-1 text-[15px] text-ink-2">{r.stack}</p>
 
-              <div className={`md:flex items-start gap-8 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-                {/* Content */}
-                <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right md:pr-12' : 'md:text-left md:pl-12'}`}>
-                  <div className="p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-500 group">
-                    {exp.current && (
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-4">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                        Current
-                      </span>
-                    )}
-                    
-                    <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-                      {exp.title}
-                    </h3>
-                    
-                    <div className="flex items-center gap-4 text-muted-foreground text-sm mb-4 flex-wrap justify-start md:justify-end">
-                      <span className="flex items-center gap-1">
-                        <Briefcase size={14} />
-                        {exp.company}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <MapPin size={14} />
-                        {exp.location}
-                      </span>
-                    </div>
+              <ul className="mt-6 max-w-[68ch] space-y-4 text-[16px] leading-[1.6] text-ink-2">
+                {r.points.map((p) => (
+                  <li key={p} className="border-l-2 border-ink/15 pl-4">
+                    {p}
+                  </li>
+                ))}
+              </ul>
 
-                    <ul className={`space-y-2 text-sm text-muted-foreground ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                      {exp.description.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary/60 mt-2 shrink-0" />
-                          <span className="text-left">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Timeline dot */}
-                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center justify-center">
-                  <div className="w-4 h-4 rounded-full bg-primary border-4 border-background" />
-                </div>
-
-                {/* Date */}
-                <div className={`flex-1 hidden md:block ${index % 2 === 0 ? 'text-left pl-12' : 'text-right pr-12'}`}>
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-sm font-medium">
-                    <Calendar size={14} className="text-primary" />
-                    {exp.period}
-                  </div>
-                </div>
-              </div>
-
-              {/* Mobile date */}
-              <div className="md:hidden flex items-center gap-2 text-sm text-muted-foreground mb-4">
-                <Calendar size={14} className="text-primary" />
-                {exp.period}
-              </div>
+              {r.testTime && <TestTime />}
+              {r.proof && <Proof items={r.proof} className="mt-8" />}
+              {r.more && (
+                <a
+                  href={r.more.href}
+                  className="mt-6 inline-flex min-h-11 items-center text-[16px] font-semibold text-ink underline decoration-ink/30 decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-sodium"
+                >
+                  {r.more.label}
+                </a>
+              )}
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+          </li>
+        ))}
+      </ol>
+    </SectionHeading>
   );
 };
 
