@@ -155,3 +155,123 @@
   60% { opacity: 0.12; }
   100% { opacity: 0; visibility: hidden; }
 }
+
+/* ---------- Motion ---------- */
+
+/* Hero entrance */
+.hero-photo {
+  animation: photo-in 1400ms var(--ease) 250ms both;
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+.hero-line > span {
+  display: block;
+  animation: rise 1100ms var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-fade {
+  animation: enter-fade 900ms var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Mouse parallax (desktop): --mx / --my are set from -1..1 on the hero */
+.parallax-photo,
+.parallax-name {
+  transition: transform 600ms var(--ease);
+  will-change: transform;
+}
+.parallax-photo {
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -10px), 0);
+}
+.parallax-name {
+  transform: translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 5px), 0);
+}
+
+@keyframes photo-in {
+  from { opacity: 0; transform: translateY(40px) scale(1.03); filter: brightness(0.4); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes rise {
+  from { transform: translateY(135%); }
+  to { transform: none; }
+}
+@keyframes enter-fade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Stack strip */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Scroll reveals: only active once JS adds .motion to <html> */
+.motion [data-reveal="up"] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms var(--ease), transform 900ms var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.motion [data-reveal="up"].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal="mask"] {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+.motion [data-reveal="mask"] > span {
+  display: block;
+  transform: translateY(135%);
+  transition: transform 1000ms var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.motion [data-reveal="mask"].is-in > span {
+  transform: none;
+}
+
+.motion [data-reveal="bars"] [data-bar] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1300ms var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.motion [data-reveal="bars"].is-in [data-bar] {
+  transform: none;
+}
+
+.motion [data-reveal="year"] {
+  color: hsl(var(--ink) / 0.1);
+  transition: color 900ms var(--ease);
+}
+.motion [data-reveal="year"].is-in {
+  color: hsl(var(--ink) / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-photo,
+  .hero-line > span,
+  .hero-fade {
+    animation: none !important;
+  }
+  .parallax-photo,
+  .parallax-name {
+    transform: none !important;
+  }
+}

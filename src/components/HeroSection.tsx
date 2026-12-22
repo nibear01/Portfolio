@@ -1,3 +1,4 @@
+import { useEffect, useRef, type CSSProperties } from "react";
 import profilePhoto from "@/assets/portrait.webp";
 
 /**
@@ -5,6 +6,37 @@ import profilePhoto from "@/assets/portrait.webp";
  * behind it in hard black and white light. On load the light flickers on once.
  */
 const HeroSection = () => {
+  const ref = useRef<HTMLElement>(null);
+
+  // Desktop only: the photo and the name drift apart slightly with the mouse.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+        el.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+      });
+    };
+    const onLeave = () => {
+      el.style.setProperty("--mx", "0");
+      el.style.setProperty("--my", "0");
+    };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
   const mask = {
     WebkitMaskImage: `url(${profilePhoto})`,
     maskImage: `url(${profilePhoto})`,
@@ -13,7 +45,7 @@ const HeroSection = () => {
   } as const;
 
   return (
-    <section id="top" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night">
+    <section ref={ref} id="top" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night">
       {/* A cold pool of light on the wall behind */}
       <div
         aria-hidden
@@ -26,7 +58,7 @@ const HeroSection = () => {
 
       {/* Intro, top left */}
       <div className="relative z-30 mx-auto w-full max-w-[1320px] px-6 pt-28 lg:px-10 lg:pt-36">
-        <div className="max-w-[32rem]">
+        <div className="hero-fade max-w-[32rem]" style={{ "--d": "1250ms" } as CSSProperties}>
           <p className="type-statement text-2xl leading-[1.2] text-ink sm:text-[28px]">
             Full-stack developer in Dhaka. I build the parts that have to hold up: payments, ledgers,
             permissions, and the tests behind them.
@@ -49,9 +81,9 @@ const HeroSection = () => {
       </div>
 
       {/* Portrait in black and white, behind the name */}
-      <div className="pointer-events-none absolute bottom-0 right-[-8%] z-20 h-[min(58%,calc(100%-340px))] sm:right-[4%] sm:h-[78%] lg:right-[10%] lg:h-[84%]">
+      <div className="parallax-photo pointer-events-none absolute bottom-0 right-[-8%] z-20 h-[min(58%,calc(100%-340px))] sm:right-[4%] sm:h-[78%] lg:right-[10%] lg:h-[84%]">
         <div
-          className="relative h-full"
+          className="hero-photo relative h-full"
           style={{
             WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
             maskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
@@ -62,7 +94,7 @@ const HeroSection = () => {
             alt="Naved Abrar Nibir"
             width={521}
             height={943}
-            fetchPriority="high"
+            {...{ fetchpriority: "high" }}
             className="h-full w-auto object-contain object-bottom"
             style={{ filter: "grayscale(1) contrast(1.2) brightness(1)" }}
           />
@@ -79,9 +111,13 @@ const HeroSection = () => {
       </div>
 
       {/* The name, crossing in front of the portrait */}
-      <h1 className="type-block relative z-30 mx-auto mt-auto w-full max-w-[1320px] select-none px-5 pb-6 text-[24.5vw] text-ink sm:text-[23vw] lg:px-8 lg:pb-8 lg:text-[min(23vw,330px)]">
-        <span className="block">Naved</span>
-        <span className="block">Abrar Nibir</span>
+      <h1 className="parallax-name type-block relative z-30 mx-auto mt-auto w-full max-w-[1320px] select-none px-5 pb-6 text-[24.5vw] text-ink sm:text-[23vw] lg:px-8 lg:pb-8 lg:text-[min(23vw,330px)]">
+        <span className="hero-line">
+          <span style={{ "--d": "700ms" } as CSSProperties}>Naved</span>
+        </span>
+        <span className="hero-line">
+          <span style={{ "--d": "860ms" } as CSSProperties}>Abrar Nibir</span>
+        </span>
       </h1>
 
       {/* Darkness before the lamp warms up */}

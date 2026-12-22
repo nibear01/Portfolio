@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { toast } from "sonner";
 
 const EMAIL = "navedabrar80@gmail.com";
@@ -25,12 +25,14 @@ const ContactSection = () => {
         style={{ background: "radial-gradient(50% 60% at 20% 0%, hsl(40 12% 92% / 0.08), transparent 70%)" }}
       />
       <div className="mx-auto max-w-[1320px] px-6 py-24 lg:px-10 lg:py-32">
-        <p className="type-statement max-w-[28ch] text-[26px] leading-[1.25] text-ink sm:text-[32px]">
+        <p data-reveal="up" className="type-statement max-w-[28ch] text-[26px] leading-[1.25] text-ink sm:text-[32px]">
           Hiring for full stack or test engineering? I graduate in January 2027 and I'm open to work.
         </p>
 
         <a
           href={`mailto:${EMAIL}`}
+          data-reveal="up"
+          style={{ "--d": "150ms" } as CSSProperties}
           className="type-block mt-10 block text-[13.5vw] text-ink transition-colors duration-150 hover:text-sodium sm:text-[9.5vw] lg:text-[min(9.2vw,128px)]"
         >
           navedabrar80

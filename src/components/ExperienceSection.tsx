@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import SectionHeading from "./SectionHeading";
 import Proof from "./Proof";
 
@@ -54,16 +55,20 @@ const TestTime = () => {
     { label: "After", value: "25 s", seconds: 25, bar: "bg-sodium" },
   ];
   return (
-    <figure className="mt-10 max-w-[560px] bg-night/60 p-6">
+    <figure data-reveal="bars" className="mt-10 max-w-[560px] bg-night/60 p-6">
       <figcaption className="text-[15px] text-ink">
         End-to-end test run, about four times faster
       </figcaption>
       <div className="mt-5 space-y-3">
-        {rows.map((r) => (
+        {rows.map((r, i) => (
           <div key={r.label} className="grid grid-cols-[56px_1fr_80px] items-center gap-4 text-sm">
             <span className="text-ink-2">{r.label}</span>
             <div className="h-3 bg-ink/10">
-              <div className={`h-3 ${r.bar}`} style={{ width: `${(r.seconds / 96) * 100}%` }} />
+              <div
+                data-bar
+                className={`h-3 ${r.bar}`}
+                style={{ width: `${(r.seconds / 96) * 100}%`, "--d": `${200 + i * 250}ms` } as CSSProperties}
+              />
             </div>
             <span className="text-right text-ink tabular-nums">{r.value}</span>
           </div>
@@ -79,10 +84,10 @@ const ExperienceSection = () => {
       <ol className="space-y-24">
         {roles.map((r) => (
           <li key={r.company} className="grid gap-6 lg:grid-cols-[160px_minmax(0,1fr)] lg:gap-10">
-            <p className="type-block text-[72px] text-ink/25 lg:text-[88px]" aria-hidden>
+            <p data-reveal="year" className="type-block text-[72px] text-ink/25 lg:text-[88px]" aria-hidden>
               {r.year}
             </p>
-            <div>
+            <div data-reveal="up">
               <h3 className="type-tall text-[32px] text-ink sm:text-[40px]">{r.company}</h3>
               <p className="mt-3 text-[17px] text-ink">{r.title}</p>
               <p className="text-[15px] text-ink-2">{r.when}</p>

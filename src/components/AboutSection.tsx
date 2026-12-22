@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import SectionHeading from "./SectionHeading";
 
 const skills = [
@@ -13,11 +14,11 @@ const skills = [
 const AboutSection = () => {
   return (
     <SectionHeading id="about" title="About">
-      <p className="type-statement max-w-[22ch] text-[34px] leading-[1.1] text-ink sm:text-[44px] lg:text-[52px]">
+      <p data-reveal="up" className="type-statement max-w-[22ch] text-[34px] leading-[1.1] text-ink sm:text-[44px] lg:text-[52px]">
         I like the parts of a product that have to be right.
       </p>
 
-      <div className="mt-12 grid gap-8 text-[17px] leading-[1.6] text-ink-2 lg:grid-cols-2 lg:gap-12">
+      <div data-reveal="up" style={{ "--d": "120ms" } as CSSProperties} className="mt-12 grid gap-8 text-[17px] leading-[1.6] text-ink-2 lg:grid-cols-2 lg:gap-12">
         <p className="max-w-[60ch]">
           I'm a final-year Computer Science student at BRAC University. Most of what I've built is
           commerce or aid software for Bangladesh: Cash on Delivery and guest checkout, bKash and
@@ -31,8 +32,8 @@ const AboutSection = () => {
       </div>
 
       <dl className="mt-16 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-        {skills.map((s) => (
-          <div key={s.group}>
+        {skills.map((s, i) => (
+          <div key={s.group} data-reveal="up" style={{ "--d": `${(i % 2) * 90}ms` } as CSSProperties}>
             <dt className="text-[15px] font-semibold text-ink">{s.group}</dt>
             <dd className="mt-2 max-w-[44ch] text-[15px] leading-[1.6] text-ink-2">{s.items}</dd>
           </div>

@@ -62,7 +62,7 @@ const EducationSection = () => {
             <h3 className="text-[15px] font-semibold text-ink-2">{g.group}</h3>
             <ul className="mt-6 space-y-8">
               {(g.items as Item[]).map((i) => (
-                <li key={i.title} className="grid grid-cols-[64px_minmax(0,1fr)] gap-6 sm:grid-cols-[96px_minmax(0,1fr)]">
+                <li key={i.title} data-reveal="up" className="grid grid-cols-[64px_minmax(0,1fr)] gap-6 sm:grid-cols-[96px_minmax(0,1fr)]">
                   <span className="type-tall pt-1 text-[24px] text-ink/40 tabular-nums sm:text-[28px]">{i.when}</span>
                   <div>
                     <p className="type-tall text-[26px] text-ink sm:text-[30px]">{i.title}</p>

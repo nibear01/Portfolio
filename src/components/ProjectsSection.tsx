@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ExternalLink } from "lucide-react";
 import Proof from "./Proof";
 
@@ -75,12 +76,14 @@ const projects: Project[] = [
 ];
 
 const Shot = ({ src, alt }: { src: string; alt: string }) => (
-  <img
-    src={src}
-    alt={alt}
-    loading="lazy"
-    className="block aspect-video w-full rounded-[3px] object-cover object-top grayscale-[35%] transition-[filter] duration-300 hover:grayscale-0"
-  />
+  <div className="overflow-hidden rounded-[3px]">
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className="block aspect-video w-full object-cover object-top grayscale-[35%] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+    />
+  </div>
 );
 
 const TextLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -100,12 +103,16 @@ const ProjectsSection = () => {
     <section id="projects" className="concrete bg-concrete">
       <div className="mx-auto max-w-[1320px] space-y-24 px-6 py-20 lg:px-10 lg:py-28">
         {projects.map((p) => (
-          <article key={p.title} className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
+          <article key={p.title} className="group grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
             <div>
-              <h3 className="type-block text-[64px] text-ink sm:text-[80px]">{p.title}</h3>
-              <p className="mt-4 text-[15px] text-ink-2">{p.meta}</p>
+              <h3 className="type-block text-[64px] text-ink sm:text-[80px]">
+                <span data-reveal="mask">
+                  <span>{p.title}</span>
+                </span>
+              </h3>
+              <p data-reveal="up" className="mt-4 text-[15px] text-ink-2">{p.meta}</p>
             </div>
-            <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-10">
+            <div data-reveal="up" style={{ "--d": "150ms" } as CSSProperties} className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-10">
               <Shot src={p.image} alt={`${p.title} screenshot`} />
               <div>
                 <p className="text-[17px] leading-[1.5] text-ink">{p.line}</p>
