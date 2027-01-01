@@ -245,16 +245,6 @@
   transform: none;
 }
 
-.motion [data-reveal="bars"] [data-bar] {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1300ms var(--ease);
-  transition-delay: var(--d, 0ms);
-}
-.motion [data-reveal="bars"].is-in [data-bar] {
-  transform: none;
-}
-
 .motion [data-reveal="year"] {
   color: hsl(var(--ink) / 0.1);
   transition: color 900ms var(--ease);

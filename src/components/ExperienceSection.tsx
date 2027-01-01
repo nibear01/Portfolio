@@ -1,6 +1,4 @@
-import type { CSSProperties } from "react";
 import SectionHeading from "./SectionHeading";
-import Proof from "./Proof";
 
 type Role = {
   year: string;
@@ -10,29 +8,10 @@ type Role = {
   project: string;
   stack: string;
   points: string[];
-  proof?: string[];
   more?: { href: string; label: string };
-  testTime?: boolean;
 };
 
 const roles: Role[] = [
-  {
-    year: "2026",
-    company: "Lilac River Technologies",
-    title: "Software Engineer, part-time",
-    when: "July to August 2026, remote",
-    project: "Zetaka, an e-commerce platform for baby products",
-    stack: "Next.js, TypeScript, PostgreSQL, Drizzle ORM, Playwright",
-    points: [
-      "Started Zetaka and co-built it as one of its engineers: a 23-page storefront, a customer account area and an admin panel on a 45-endpoint REST API.",
-      "Set up a Turborepo monorepo with shared packages for the Drizzle layer, a typed API client and shared types, so frontend and backend mismatches fail at compile time, not in production.",
-      "Designed the catalogue and order model as a 12-table PostgreSQL schema with migrations, seed scripts and the product and order APIs, so the team had realistic data from day one.",
-      "Built guest checkout, a persistent cart and order tracking for Cash on Delivery shoppers, plus admin sign-in, user management and order processing for staff.",
-      "Built an isolated Playwright suite with page objects, smoke tests and a fast rerun mode that never touches developers' local data.",
-    ],
-    proof: ["23 pages", "45 endpoints", "12-table schema"],
-    testTime: true,
-  },
   {
     year: "2025",
     company: "Imranslab",
@@ -47,36 +26,6 @@ const roles: Role[] = [
     more: { href: "#projects", label: "See BoiBilash under Projects" },
   },
 ];
-
-/** Zetaka's end-to-end test run before and after the isolated Playwright suite. */
-const TestTime = () => {
-  const rows = [
-    { label: "Before", value: "1 min 36 s", seconds: 96, bar: "bg-ink/25" },
-    { label: "After", value: "25 s", seconds: 25, bar: "bg-sodium" },
-  ];
-  return (
-    <figure data-reveal="bars" className="mt-10 max-w-[560px] bg-night/60 p-6">
-      <figcaption className="text-[15px] text-ink">
-        End-to-end test run, about four times faster
-      </figcaption>
-      <div className="mt-5 space-y-3">
-        {rows.map((r, i) => (
-          <div key={r.label} className="grid grid-cols-[56px_1fr_80px] items-center gap-4 text-sm">
-            <span className="text-ink-2">{r.label}</span>
-            <div className="h-3 bg-ink/10">
-              <div
-                data-bar
-                className={`h-3 ${r.bar}`}
-                style={{ width: `${(r.seconds / 96) * 100}%`, "--d": `${200 + i * 250}ms` } as CSSProperties}
-              />
-            </div>
-            <span className="text-right text-ink tabular-nums">{r.value}</span>
-          </div>
-        ))}
-      </div>
-    </figure>
-  );
-};
 
 const ExperienceSection = () => {
   return (
@@ -103,8 +52,6 @@ const ExperienceSection = () => {
                 ))}
               </ul>
 
-              {r.testTime && <TestTime />}
-              {r.proof && <Proof items={r.proof} className="mt-8" />}
               {r.more && (
                 <a
                   href={r.more.href}
