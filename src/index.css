@@ -164,7 +164,7 @@
 }
 .hero-line {
   display: block;
-  overflow: hidden;
+  clip-path: inset(-50% -100vw 0 -100vw);
   padding-block: 0.08em;
   margin-block: -0.08em;
 }
@@ -231,7 +231,8 @@
 
 [data-reveal="mask"] {
   display: block;
-  overflow: hidden;
+  /* Clip only the bottom edge, where the text rises from; long words keep their full width */
+  clip-path: inset(-50% -100vw 0 -100vw);
   padding-block: 0.08em;
   margin-block: -0.08em;
 }

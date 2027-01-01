@@ -60,7 +60,7 @@ const HeroSection = () => {
       <div className="relative z-30 mx-auto w-full max-w-[1320px] px-6 pt-28 lg:px-10 lg:pt-36">
         <div className="hero-fade max-w-[32rem]" style={{ "--d": "1250ms" } as CSSProperties}>
           <p className="type-statement text-2xl leading-[1.2] text-ink sm:text-[28px]">
-            Full-stack developer in Dhaka. I build web apps, from online stores to SAAS Apps.
+            Full-stack developer in Dhaka. I build web apps, from online stores to SaaS apps.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
