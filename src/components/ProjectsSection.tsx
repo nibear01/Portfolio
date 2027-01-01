@@ -16,7 +16,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "Alokdaar",
-    meta: "Full-stack developer and team coordinator, with Hemel and Rafi. BRAC University, 2026",
+    meta: "Full-stack developer and team coordinator. BRAC University, Fall 2026.",
     line: "One place for scholarships in Bangladesh. Organisations fund and choose students in need, and students apply in English or Bangla.",
     stack: "React, Node.js, Express, PostgreSQL, Leaflet, Google APIs",
     image: `${import.meta.env.BASE_URL}alokdaar.webp`,
@@ -31,24 +31,6 @@ const projects: Project[] = [
     links: [
       { href: "https://alokdaar.onrender.com", label: "Live app" },
       { href: "https://github.com/nibear01/project-alokdaar", label: "Source" },
-    ],
-  },
-  {
-    title: "AllMall",
-    meta: "Solo project, July 2025 to July 2026",
-    line: "An online store where shoppers can just ask, “where is my order?”",
-    stack: "React, Node.js, Express, MongoDB, Google Gemini, Docker",
-    image: `${import.meta.env.BASE_URL}allmall.png`,
-    points: [
-      "Built the whole store alone, from cart and checkout to order tracking and the admin dashboard",
-      "Added a Gemini assistant that answers from each shopper's own cart, orders and live stock",
-      "Protected accounts with rotating sign-in tokens and five levels of rate limits",
-      "Made products easier to find with ranked search, filters and live results",
-    ],
-    proof: ["Solo build", "30+ REST endpoints", "Runs with one Docker command"],
-    links: [
-      { href: "https://allmall-frontend.onrender.com/", label: "Live store" },
-      { href: "https://github.com/nibear01/CSE470-Project-AllMall", label: "Source" },
     ],
   },
   {
@@ -67,6 +49,24 @@ const projects: Project[] = [
     links: [
       { href: "https://book-store-project-n6il.onrender.com/", label: "Live store" },
       { href: "https://github.com/nibear01/book-store-project", label: "Source" },
+    ],
+  },
+  {
+    title: "AllMall",
+    meta: "Solo project, July 2025",
+    line: "An online store where shoppers can just ask, “where is my order?”",
+    stack: "React, Node.js, Express, MongoDB, Google Gemini, Docker",
+    image: `${import.meta.env.BASE_URL}allmall.png`,
+    points: [
+      "Built the whole store alone, from cart and checkout to order tracking and the admin dashboard",
+      "Added a Gemini assistant that answers from each shopper's own cart, orders and live stock",
+      "Protected accounts with rotating sign-in tokens and five levels of rate limits",
+      "Made products easier to find with ranked search, filters and live results",
+    ],
+    proof: ["Solo build", "30+ REST endpoints", "Runs with one Docker command"],
+    links: [
+      { href: "https://allmall-frontend.onrender.com/", label: "Live store" },
+      { href: "https://github.com/nibear01/CSE470-Project-AllMall", label: "Source" },
     ],
   },
   {
